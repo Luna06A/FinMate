@@ -2,7 +2,7 @@
 import axios from "axios";
 
 const api = axios.create({
-  baseURL: "https://finmate-wfcn.onrender.com/api"
+baseURL: "https://finmate-wfcn.onrender.com/api"
 });
 
 api.interceptors.request.use((config) => {
