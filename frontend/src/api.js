@@ -1,4 +1,18 @@
+
 import axios from "axios";
-const api=axios.create({baseURL:"/api"});
-api.interceptors.request.use(c=>{const t=localStorage.getItem("finmate_token");if(t)c.headers.Authorization=`Bearer ${t}`;return c});
+
+const api = axios.create({
+  baseURL: "https://finmate-wfcn.onrender.com/api"
+});
+
+api.interceptors.request.use((config) => {
+  const token = localStorage.getItem("finmate_token");
+
+  if (token) {
+    config.headers.Authorization = `Bearer ${token}`;
+  }
+
+  return config;
+});
+
 export default api;
